@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ResQVoice - Aarohi</title>
+</head>
+
+<body style="font-family: Arial; text-align: center; margin-top: 100px;">
+
+  <h1>🚨 ResQVoice</h1>
+  <h2>User: Aarohi</h2>
+
+  <button onclick="sendSOS()" style="padding: 20px; font-size: 20px; background: red; color: white; border: none; border-radius: 10px;">
+    🚨 SEND SOS
+  </button>
+
+  <script>
+    function sendSOS() {
+      navigator.geolocation.getCurrentPosition(function(position) {
+
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
+
+        fetch("http://127.0.0.1:5000/sos", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            user: "Aarohi",
+            latitude: latitude,
+            longitude: longitude
+          })
+        })
+        .then(res => res.json())
+        .then(data => {
+          alert("🚨 SOS Sent Successfully!");
+
+          const message = `🚨 SOS ALERT!\nUser: Aarohi\nLocation: https://maps.google.com/?q=${latitude},${longitude}`;
+
+          window.open(`https://wa.me/919548004984?text=${encodeURIComponent(message)}`);
+        });
+
+      }, function() {
+        alert("Location access denied!");
+      });
+    }
+  </script>
+
+</body>
+</html>

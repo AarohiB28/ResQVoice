@@ -11,9 +11,60 @@
   <div id="data"></div>
 
   <script>
-    fetch("http://127.0.0.1:5000/get_sos")
-      .then(res => res.json())
-      .then(data => {
+    fetch("http://127.0.0.1:5000/get_sos")<!DOCTYPE html>
+<html>
+<head>
+  <title>SOS Map - Aarohi</title>
+</head>
+
+<body style="font-family: Arial; text-align: center;">
+
+  <h1>🗺️ SOS Locations (Aarohi)</h1>
+
+  <div id="data">Loading...</div>
+
+  <script>
+    async function loadSOS() {
+      try {
+        // 🔥 use relative URL
+        const res = await fetch("/get_sos");
+        const data = await res.json();
+
+        let html = "";
+
+        if (data.length === 0) {
+          html = "<p>No SOS alerts yet</p>";
+        }
+
+        data.forEach(sos => {
+          const lat = sos.latitude;
+          const lon = sos.longitude;
+
+          html += `
+            <p>
+              🚨 <b>${sos.user}</b><br>
+              📍 ${lat}, ${lon}<br>
+              <a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank">
+                Open in Map
+              </a>
+            </p>
+            <hr>
+          `;
+        });
+
+        document.getElementById("data").innerHTML = html;
+
+      } catch (err) {
+        console.error(err);
+        document.getElementById("data").innerHTML = "Error loading data";
+      }
+    }
+
+    loadSOS();
+  </script>
+
+</body>
+</html>
 
         let html = "";
 
